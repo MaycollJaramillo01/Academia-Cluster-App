@@ -11,7 +11,6 @@ Aplicación unificada en **React Native + Expo Router** con el sistema de diseñ
 
 ## Comandos
 ```bash
-cd Native
 npm install
 npm run web        # Abrir en navegador web
 npm run ios        # Simulador iOS
@@ -21,3 +20,11 @@ npm run build:web  # Exportación web estática
 ```
 
 Si `EXPO_PUBLIC_API_URL` queda vacío, la app funciona automáticamente con datos locales de demostración para probar todo el flujo sin backend.
+
+## Despliegue
+
+El backend es [Cluster-Academia](https://github.com/MaycollJaramillo01/Cluster-Academia) (`https://cluster-academia.vercel.app`). Esta app no guarda secretos: solo necesita `EXPO_PUBLIC_API_URL`.
+
+- **Web**: proyecto de Vercel `academia-cluster-app`, conectado a este repositorio. `main` publica en https://academia-cluster-app.vercel.app y cada rama abre una Preview. `EXPO_PUBLIC_API_URL` está definida en Vercel y se fija en el build: si cambia, hay que redesplegar.
+- **iOS y Android**: EAS (`eas build --profile preview|production`). La URL del backend está en `eas.json`.
+- El backend solo acepta en producción el origen de la web definido en su `EXPO_PUBLIC_WEB_ORIGIN`. Si la web cambia de dominio, actualiza esa variable en el proyecto `cluster-academia` y redespliega el backend.
