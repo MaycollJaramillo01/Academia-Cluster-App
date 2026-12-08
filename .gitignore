@@ -19,3 +19,5 @@ dist/
 
 expo-env.d.ts
 # @end expo-cli
+.DS_Store
+.metro-health-check*
