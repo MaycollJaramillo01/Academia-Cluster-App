@@ -14,13 +14,13 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://preview.academia.cluster.marketing"
+        "EXPO_PUBLIC_API_URL": "https://cluster-academia.vercel.app"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://academia.cluster.marketing"
+        "EXPO_PUBLIC_API_URL": "https://cluster-academia.vercel.app"
       }
     }
   },
